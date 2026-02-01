@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Shay ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #ff3366;
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.8);
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden;
+            background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 240, 243, 0.5)), url('roses.jpg');
+            background-size: cover; background-position: center;
+        }
+
+        /* --- HEARTS ANIMATION --- */
+        .hearts-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .heart {
+            position: absolute; bottom: -50px;
+            animation: floatUp linear forwards;
+            font-weight: bold; opacity: 0.8;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+        }
+
+        /* --- CONTAINER --- */
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            padding: 2rem; border-radius: 30px;
+            border: 2px solid var(--glass-border);
+            width: 90%; max-width: 420px;
+            text-align: center; position: relative; z-index: 10;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            min-height: 600px; max-height: 90vh;
+            overflow: hidden; 
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary); font-size: 3rem; margin-bottom: 10px; margin-top: 0;
+            text-shadow: 2px 2px 0px rgba(255,255,255,0.8);
+        }
+
+        p { color: #444; font-size: 1.1rem; font-weight: 700; margin: 10px 0; }
+
+        button {
+            background: linear-gradient(45deg, #ff3366, #ff6b6b);
+            color: white; border: none; padding: 12px 30px;
+            border-radius: 50px; font-size: 1.1rem; font-weight: bold;
+            cursor: pointer; box-shadow: 0 5px 20px rgba(255, 51, 102, 0.4);
+            margin-top: 15px; transition: transform 0.2s;
+        }
+        button:hover { transform: scale(1.05); }
+
+        input {
+            padding: 12px; border: 3px solid #ffccd5; border-radius: 20px;
+            width: 70%; text-align: center; font-size: 1.1rem; outline: none;
+            background: rgba(255, 255, 255, 0.8); color: var(--primary); font-weight: bold;
+        }
+
+        .shake { animation: shake 0.4s ease-in-out; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .page { display: none; width: 100%; }
+        .page.active { display: block; animation: fadeUp 0.5s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- VIDEO STYLES --- */
+        video {
+            width: 100%; max-height: 50vh; border-radius: 15px;
+            margin-top: 10px; border: 4px solid white;
+            background: black; z-index: 20; position: relative;
+        }
+
+        /* --- "VALENTINE FOREVER" BACKGROUND --- */
+        .forever-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-wrap: wrap; justify-content: center; align-content: center;
+            opacity: 0.1; 
+            z-index: 1; pointer-events: none;
+            overflow: hidden;
+        }
+        .forever-text {
+            font-family: 'Dancing Script', cursive; font-size: 2rem;
+            color: #ff3366; margin: 15px; transform: rotate(-15deg);
+            white-space: nowrap;
+        }
+
+        /* --- OTHER STYLES --- */
+        .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .gallery img { width: 100%; height: 100px; object-fit: cover; border-radius: 10px; border: 2px solid white; }
+        .number-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .num-plate { background: white; color: var(--primary); border: 2px solid #ffccd5; border-radius: 10px; padding: 10px 0; font-weight: bold; cursor: pointer; }
+        .num-plate:hover { background: var(--primary); color: white; }
+        .reason-display { background: rgba(255,255,255,0.9); padding: 15px; border-radius: 10px; border: 2px dashed var(--primary); margin-bottom: 15px; min-height: 80px; display: flex; align-items: center; justify-content: center; font-weight: 600; color: #c9184a; }
+        #noBtn { position: absolute; background: #999; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="hearts-container" id="hearts"></div>
+
+    <div class="container" id="mainContainer">
+        
+        <div id="p1" class="page active">
+            <h1>Verification Required 🔐</h1>
+            <p>Accessing the heart of <strong>Shay</strong>...</p>
+            <p style="color: #ff3366; margin-bottom:5px;">Password Hint:</p>
+            <p style="font-size:0.9rem; margin-top:0;">The day we spent well<br>(long evening kisses)</p>
+            <input type="password" id="password" placeholder="Date (DDMMYYYY)">
+            <br>
+            <button onclick="checkPass()">Unlock Love ❤️</button>
+            <p id="error" style="color:red; display:none; margin-top:10px;">Access Denied! Try again! 😤</p>
+        </div>
+
+        <div id="p2" class="page">
+            <h1>12 Reasons Why ❤️</h1>
+            <div id="reason-box" class="reason-display">Tap a number... ✨</div>
+            <div class="number-grid">
+                <button class="num-plate" onclick="showReason(0)">1</button>
+                <button class="num-plate" onclick="showReason(1)">2</button>
+                <button class="num-plate" onclick="showReason(2)">3</button>
+                <button class="num-plate" onclick="showReason(3)">4</button>
+                <button class="num-plate" onclick="showReason(4)">5</button>
+                <button class="num-plate" onclick="showReason(5)">6</button>
+                <button class="num-plate" onclick="showReason(6)">7</button>
+                <button class="num-plate" onclick="showReason(7)">8</button>
+                <button class="num-plate" onclick="showReason(8)">9</button>
+                <button class="num-plate" onclick="showReason(9)">10</button>
+                <button class="num-plate" onclick="showReason(10)">11</button>
+                <button class="num-plate" onclick="showReason(11)">12</button>
+            </div>
+            <button onclick="nextPage('p3')">See Memories 📸</button>
+        </div>
+
+        <div id="p3" class="page">
+            <h1>Flashbacks 🎞️</h1>
+            <div class="gallery">
+                <img src="photo1.jpg"> <img src="photo2.jpg">
+                <img src="photo3.jpg"> <img src="photo4.jpg">
+            </div>
+            <div style="font-size:1.5rem; margin:10px;">💕 ✨ 🎀</div>
+            <button onclick="nextPage('p4')">Get Coupons 🎟️</button>
+        </div>
+
+        <div id="p4" class="page">
+            <h1>Love Coupons 🎟️</h1>
+            <p>Tap to claim!</p>
+            <div style="display:grid; gap:10px;">
+                <div style="background:rgba(255,255,255,0.8); padding:10px; border-radius:10px; border:2px dashed var(--primary); cursor:pointer;" onclick="this.style.background='#ffccd5'; this.innerHTML='✅ REDEEMED!'">🍔 Dinner on Me</div>
+                <div style="background:rgba(255,255,255,0.8); padding:10px; border-radius:10px; border:2px dashed var(--primary); cursor:pointer;" onclick="this.style.background='#ffccd5'; this.innerHTML='✅ REDEEMED!'">💆‍♂️ 30 Min Massage</div>
+                <div style="background:rgba(255,255,255,0.8); padding:10px; border-radius:10px; border:2px dashed var(--primary); cursor:pointer;" onclick="this.style.background='#ffccd5'; this.innerHTML='✅ REDEEMED!'">🍿 Movie Night Pick</div>
+            </div>
+            <button onclick="nextPage('p5')">The Big Question... 🥺</button>
+        </div>
+
+        <div id="p5" class="page">
+            <h1>Will you be my Valentine? 🌹</h1>
+            <div style="height: 150px; position: relative; margin-top: 30px;">
+                <button id="yesBtn" onclick="celebrate()" style="position: absolute; left: 50%; transform: translateX(-140%); background: #28a745;">YES!</button>
+                <button id="noBtn" onmouseover="moveNo()" style="position: absolute; left: 50%; transform: translateX(40%); background: #999;">No</button>
+            </div>
+        </div>
+
+        <div id="p6" class="page">
+            <div class="forever-bg">
+                <span class="forever-text">Valentine Forever</span>
+                <span class="forever-text">Valentine Forever</span>
+                <span class="forever-text">Valentine Forever</span>
+                <span class="forever-text">Valentine Forever</span>
+                <span class="forever-text">Valentine Forever</span>
+                <span class="forever-text">Valentine Forever</span>
+            </div>
+
+            <h1 style="z-index: 20; position: relative; margin-bottom: 5px;">YAY! I LOVE YOU! 💖</h1>
+            
+            <video id="myVideo" controls loop>
+                <source src="video.mp4" type="video/mp4">
+            </video>
+
+            <br>
+            <button onclick="closeWebsite()" style="z-index: 20; position: relative; margin-top: 15px;">See you on Feb 14th! 💑</button>
+        </div>
+
+        <div id="p7" class="page">
+            <h1>It's a Date! 🌹</h1>
+            <p>Can't wait to see you.</p>
+            <div style="font-size: 4rem;">💋</div>
+        </div>
+
+    </div>
+
+    <script>
+        const PASSWORD = "11112025"; 
+        const reasonsList = [
+            "Your care wraps around me like a prayer.", "You remind me to eat and rest.", "Your clinginess feels like home.",
+            "You scold me softly.", "Your simple words calm my storms.", "With you, love feels steady.",
+            "You carry softness and strength.", "You protect my heart.", "You turn chaos into peace.",
+            "You love me in quiet ways.", "Your affection is intentional.", "Loving you feels like forever."
+        ];
+        const bgMusic = document.getElementById('bgMusic');
+        const video = document.getElementById('myVideo');
+
+        function createHearts() {
+            const container = document.getElementById('hearts');
+            const emojis = ['❤️', '💖', '💕', '🌹', '✨'];
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+                heart.style.fontSize = Math.random() * 20 + 15 + 'px'; 
+                container.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, 5000);
+            }, 200); 
+        }
+        createHearts();
+
+        function checkPass() {
+            if (document.getElementById('password').value === PASSWORD) {
+                bgMusic.play().catch(() => {});
+                bgMusic.volume = 0.5;
+                nextPage('p2');
+            } else {
+                const container = document.getElementById('mainContainer');
+                document.getElementById('error').style.display = 'block';
+                container.classList.add('shake');
+                setTimeout(() => container.classList.remove('shake'), 400);
+            }
+        }
+
+        function nextPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function showReason(i) {
+            document.getElementById('reason-box').innerHTML = "✨ " + reasonsList[i];
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * 200 - 100;
+            const y = Math.random() * 200 - 100;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function celebrate() {
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+            setTimeout(() => {
+                nextPage('p6'); 
+                video.play();
+                bgMusic.volume = 0.1; 
+            }, 1000);
+        }
+
+        // CLOSING FUNCTION
+        function closeWebsite() {
+            video.pause(); // Stop video
+            bgMusic.pause(); // Stop music
+            nextPage('p7'); // Show final "The End" screen
+        }
+    </script>
+</body>
+</html>
